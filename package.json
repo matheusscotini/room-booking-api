@@ -1,0 +1,66 @@
+{
+  "name": "room-booking-api",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test/*.ts",
+    "format": "prettier --write 'src/**/*.ts' 'test/**/*.ts'",
+    "start": "node dist/main.js",
+    "migrate": "node dist/database/migrate.js",
+    "test": "jest --runInBand",
+    "test:unit": "jest --runInBand test/unit.spec.ts test/http.spec.ts",
+    "test:integration": "jest --runInBand test/database.spec.ts",
+    "test:e2e": "jest --runInBand test/api.spec.ts",
+    "test:concurrency": "jest --runInBand -t concorr\u00eancia",
+    "test:cov": "jest --runInBand --coverage",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm test",
+    "format:check": "prettier --check 'src/**/*.ts' 'test/**/*.ts'"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.6",
+    "@nestjs/core": "^11.1.6",
+    "@nestjs/platform-express": "^11.1.6",
+    "@nestjs/swagger": "^11.2.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "drizzle-orm": "0.45.2",
+    "express": "^5.1.0",
+    "pg": "^8.16.3",
+    "pino": "^9.9.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.1.6",
+    "@testcontainers/postgresql": "^11.5.1",
+    "@types/express": "^5.0.3",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^24.3.0",
+    "@types/pg": "^8.15.5",
+    "@types/supertest": "^6.0.3",
+    "drizzle-kit": "^0.31.4",
+    "eslint": "^9.34.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.6.2",
+    "supertest": "^7.1.4",
+    "ts-jest": "^29.4.1",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.42.0"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testTimeout": 120000,
+    "testMatch": [
+      "<rootDir>/**/*.spec.ts"
+    ],
+    "setupFiles": [
+      "reflect-metadata"
+    ]
+  }
+}
